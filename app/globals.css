@@ -1,0 +1,289 @@
+@import "tailwindcss";
+
+/* Варианты dark: и light: завязаны на атрибут <html data-theme="...">,
+   который ставит переключатель темы (а не только системная настройка) */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+/* ---------- Палитры ---------- */
+
+/* Тёмная тема — по умолчанию: "космос" с фиолетовым и бирюзовым */
+:root {
+  color-scheme: dark;
+  --background: #07050f;
+  --foreground: #ece9f7;
+  --muted: #9b95b8;
+  --card: rgba(16, 12, 34, 0.72);
+  --border: rgba(167, 139, 250, 0.14);
+  --accent: #a78bfa;
+  --accent-2: #2dd4bf;
+  --on-accent: #07050f; /* текст на бирюзовой кнопке */
+  --glow: rgba(124, 58, 237, 0.32); /* свечение за именем */
+  --glow-top: rgba(124, 58, 237, 0.18); /* свечение вверху страницы */
+  --gradient-from: #ffffff; /* начало градиента в заголовках */
+  --star: 255, 255, 255; /* цвет звёзд (r, g, b) */
+  --star-alpha: 1; /* максимальная яркость звезды */
+  --star-min: 0.25; /* минимальная яркость при мерцании */
+  --star-scale: 1; /* множитель размера звёзд */
+  --orbit: rgba(45, 212, 191, 0.25); /* пунктир орбит в Hero */
+  --planet: #2dd4bf; /* "планеты" на орбитах и кристаллы */
+}
+
+/* Светлая тема: лавандовое небо (#D8B4FE). Акценты и серый текст
+   темнее обычного — чтобы на цветном фоне хватало контраста */
+[data-theme="light"] {
+  color-scheme: light;
+  --background: #d8b4fe;
+  --foreground: #1e0b3a;
+  --muted: #4a2d6e;
+  --card: rgba(255, 255, 255, 0.5);
+  --border: rgba(59, 7, 100, 0.16);
+  --accent: #6d28d9;
+  --accent-2: #0f766e;
+  --on-accent: #ffffff;
+  --glow: rgba(255, 255, 255, 0.55); /* светлое пятно в центре, как солнце сквозь туман */
+  --glow-top: rgba(255, 255, 255, 0.35);
+  --gradient-from: #1e0b3a;
+  --star: 46, 16, 101; /* тёмно-фиолетовые звёзды (#2e1065) */
+  --star-alpha: 1;
+  --star-min: 0.55; /* мерцают, но не пропадают на светлом фоне */
+  --star-scale: 1.35; /* на светлом фоне звёзды крупнее */
+  --orbit: rgba(46, 16, 101, 0.65);
+  --planet: #4c1d95;
+}
+
+/* @theme превращает переменные в классы Tailwind: bg-card, text-accent-2, font-pixel ... */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-on-accent: var(--on-accent);
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-unbounded);
+  --font-mono: var(--font-jb);
+  --font-pixel: var(--font-pixelify);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-weight: 500; /* чуть плотнее обычного — на тёмном фоне 400 выглядит тонко */
+  /* Свечение сверху страницы. Без background-attachment: fixed — оно тормозит на телефонах */
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, var(--glow-top), transparent 70%),
+    var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Все заголовки — шрифтом Unbounded. @layer base — чтобы классы Tailwind
+   (например font-mono) могли это переопределить */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display), var(--font-sans), sans-serif;
+  }
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* ---------- Переключение темы ---------- */
+
+/* Отключаем стандартное "растворение" View Transitions —
+   вместо него круговая анимация из ThemeToggle.tsx */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ---------- Анимации ---------- */
+
+/* Появление при прокрутке. Класс is-visible добавляет components/Reveal.tsx */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Медленное вращение орбит в Hero */
+@keyframes spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.orbit {
+  animation: spin 80s linear infinite;
+}
+
+/* Бегущая строка: контент продублирован, сдвигаем ровно на половину */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Мигающий курсор */
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.blink {
+  animation: blink 1s steps(1) infinite;
+}
+
+/* Парящие элементы */
+@keyframes float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Анимации иконок (components/Icon.tsx).
+   Запускаются при наведении на карточку-родителя с классом .group,
+   а на телефоне — при нажатии (:active), потому что наведения там нет. */
+.icon,
+.icon-ball {
+  transform-box: fill-box; /* вращать/двигать относительно самой фигуры, а не всего SVG */
+  transform-origin: center;
+}
+@keyframes icon-lift {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-4px); }
+}
+@keyframes icon-swim {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-10deg) translateX(-1px); }
+  75% { transform: rotate(10deg) translateX(1px); }
+}
+@keyframes icon-ball {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes icon-hop {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  40% { transform: translateY(-6px) rotate(-8deg); }
+  70% { transform: translateY(0) rotate(4deg); }
+}
+@keyframes icon-sway {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-12deg); }
+  75% { transform: rotate(12deg); }
+}
+@keyframes icon-drop {
+  0% { transform: translateY(-6px); }
+  60% { transform: translateY(1px); }
+  100% { transform: translateY(0); }
+}
+:is(.group:hover, .group:active) .icon-lift { animation: icon-lift 0.6s ease-in-out infinite; }
+:is(.group:hover, .group:active) .icon-swim { animation: icon-swim 0.8s ease-in-out infinite; }
+:is(.group:hover, .group:active) .icon-pingpong .icon-ball { animation: icon-ball 0.4s ease-in-out infinite; }
+:is(.group:hover, .group:active) .icon-hop { animation: icon-hop 0.7s ease-out; }
+:is(.group:hover, .group:active) .icon-sway { animation: icon-sway 1s ease-in-out infinite; }
+:is(.group:hover, .group:active) .icon-drop { animation: icon-drop 0.5s ease-out; }
+:is(.group:hover, .group:active) .icon-spin { animation: spin 3s linear infinite; }
+
+/* Градиентный текст */
+.text-gradient {
+  background: linear-gradient(
+    100deg,
+    var(--gradient-from) 10%,
+    var(--accent) 55%,
+    var(--accent-2) 95%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Анимации прокрутки (scroll-driven, чистый CSS) ----------
+   animation-timeline привязывает анимацию не ко времени, а к прокрутке:
+   0% анимации = верх страницы, 100% = низ. Браузеры без поддержки
+   просто не покажут эти эффекты — сайт останется рабочим. */
+
+@supports (animation-timeline: scroll()) {
+  /* Полоса прогресса под меню */
+  @keyframes grow-x {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  .scroll-progress {
+    transform-origin: left;
+    animation: grow-x linear both;
+    animation-timeline: scroll(root);
+  }
+
+  /* Hero: при уходе с экрана текст уплывает вверх и тает, орбиты "приближаются".
+     view() — таймлайн по видимости самого элемента, exit — фаза, когда он уходит */
+  @keyframes hero-out {
+    to {
+      opacity: 0;
+      transform: translateY(-80px) scale(0.94);
+    }
+  }
+  .hero-content {
+    animation: hero-out linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 70%;
+  }
+  @keyframes hero-zoom {
+    to {
+      opacity: 0;
+      transform: scale(1.6);
+    }
+  }
+  .hero-zoom {
+    animation: hero-zoom linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 90%;
+  }
+}
+
+/* Уважаем системную настройку "уменьшить движение" */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .orbit,
+  .marquee,
+  .blink,
+  .float,
+  .hero-content,
+  .hero-zoom,
+  .icon,
+  .icon-ball {
+    animation: none !important; /* !important — перебить :hover-правила выше, у них специфичность выше */
+  }
+}
