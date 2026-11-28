@@ -49,7 +49,7 @@ export default function Learning({ quest, goals }: LearningProps) {
         </ol>
       </Reveal>
 
-      <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {/* map отдаёт вторым аргументом индекс — используем для номера и задержки */}
         {goals.map((goal, i) => (
           <li key={goal.topic}>
