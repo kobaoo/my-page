@@ -4,12 +4,13 @@ import Section from "./Section";
 import Tags from "./Tags";
 
 type ExperienceProps = {
+  title: string;
   items: ExperienceItem[];
 };
 
-export default function Experience({ items }: ExperienceProps) {
+export default function Experience({ title, items }: ExperienceProps) {
   return (
-    <Section id="experience" index="02" kicker="experience" title="Опыт работы">
+    <Section id="experience" index="02" kicker="experience" title={title}>
       <ol className="space-y-6">
         {items.map((job) => (
           <li key={job.company}>

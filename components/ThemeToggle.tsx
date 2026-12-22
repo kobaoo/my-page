@@ -14,7 +14,12 @@ function getPreferredTheme() {
   return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
 }
 
-export default function ThemeToggle() {
+type ThemeToggleProps = {
+  label: string;
+  title: string;
+};
+
+export default function ThemeToggle({ label, title }: ThemeToggleProps) {
   // В dev-режиме React (Strict Mode) пересоздаёт <html> и стирает data-theme,
   // который поставил скрипт из layout.tsx. Возвращаем его до отрисовки.
   // В продакшене это ничего не меняет — атрибут уже стоит.
@@ -59,8 +64,8 @@ export default function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label="Переключить светлую/тёмную тему"
-      title="Сменить тему"
+      aria-label={label}
+      title={title}
       className="grid size-9 shrink-0 place-items-center rounded-lg border border-border bg-card text-muted transition hover:border-accent hover:text-foreground"
     >
       {/* Луна — в светлой теме (переключит на тёмную) */}

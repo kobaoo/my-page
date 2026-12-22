@@ -5,14 +5,15 @@ import Reveal from "./Reveal";
 import Section from "./Section";
 
 type AboutProps = {
+  title: string;
   paragraphs: string[];
   facts: Fact[];
   stats: Stat[];
 };
 
-export default function About({ paragraphs, facts, stats }: AboutProps) {
+export default function About({ title, paragraphs, facts, stats }: AboutProps) {
   return (
-    <Section id="about" index="01" kicker="about" title="Обо мне">
+    <Section id="about" index="01" kicker="about" title={title}>
       {/* На широком экране — две колонки: текст слева, цифры справа */}
       <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
         <Reveal>

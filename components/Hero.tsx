@@ -6,12 +6,24 @@ type HeroProps = {
   tagline: string;
   location: string;
   status: string;
+  projectsLabel: string;
+  contactLabel: string;
+  scrollLabel: string;
 };
 
 // Размеры орбит (в rem) — кольца вокруг центра
 const orbits = [26, 42, 60];
 
-export default function Hero({ name, roles, tagline, location, status }: HeroProps) {
+export default function Hero({
+  name,
+  roles,
+  tagline,
+  location,
+  status,
+  projectsLabel,
+  contactLabel,
+  scrollLabel,
+}: HeroProps) {
   return (
     // Высота — весь экран минус меню (svh учитывает адресную строку на телефоне)
     <header
@@ -72,13 +84,13 @@ export default function Hero({ name, roles, tagline, location, status }: HeroPro
             href="#projects"
             className="rounded-lg border-2 border-accent-2 bg-accent-2 px-6 py-3 font-mono text-sm font-semibold text-on-accent shadow-[0_0_30px_-6px_var(--accent-2)] transition hover:-translate-y-0.5 hover:shadow-[0_0_40px_-4px_var(--accent-2)]"
           >
-            Смотреть проекты
+            {projectsLabel}
           </a>
           <a
             href="#contacts"
             className="rounded-lg border-2 border-border bg-card px-6 py-3 font-mono text-sm font-semibold transition hover:-translate-y-0.5 hover:border-accent"
           >
-            Связаться
+            {contactLabel}
           </a>
         </div>
       </div>
@@ -86,7 +98,7 @@ export default function Hero({ name, roles, tagline, location, status }: HeroPro
       {/* Подсказка "листай вниз" */}
       <a
         href="#about"
-        aria-label="К разделу Обо мне"
+        aria-label={scrollLabel}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 font-mono text-xs tracking-[0.3em] text-muted uppercase transition-colors hover:text-foreground"
       >
         scroll

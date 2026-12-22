@@ -4,12 +4,13 @@ import Section from "./Section";
 // `as EducationItem` — переименование при импорте: имя `Education` занято компонентом.
 
 type EducationProps = {
+  title: string;
   items: EducationItem[];
 };
 
-export default function Education({ items }: EducationProps) {
+export default function Education({ title, items }: EducationProps) {
   return (
-    <Section id="education" index="04" kicker="education" title="Образование">
+    <Section id="education" index="04" kicker="education" title={title}>
       <ol className="grid gap-6 md:grid-cols-3">
         {items.map((item, i) => (
           <li key={item.degree}>
