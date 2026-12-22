@@ -4,12 +4,13 @@ import Reveal from "./Reveal";
 import Section from "./Section";
 
 type HobbiesProps = {
+  title: string;
   hobbies: Hobby[];
 };
 
-export default function Hobbies({ hobbies }: HobbiesProps) {
+export default function Hobbies({ title, hobbies }: HobbiesProps) {
   return (
-    <Section id="hobbies" index="06" kicker="offline" title="Вне кода">
+    <Section id="hobbies" index="06" kicker="offline" title={title}>
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
         {hobbies.map((hobby, i) => (
           <li key={hobby.label}>

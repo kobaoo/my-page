@@ -4,13 +4,14 @@ import Reveal from "./Reveal";
 import Section from "./Section";
 
 type LearningProps = {
+  title: string;
   quest: QuestStep[];
   goals: LearningGoal[];
 };
 
-export default function Learning({ quest, goals }: LearningProps) {
+export default function Learning({ title, quest, goals }: LearningProps) {
   return (
-    <Section id="learning" index="05" kicker="learning" title="Чему хочу научиться">
+    <Section id="learning" index="05" kicker="learning" title={title}>
       {/* "Квест": где я сейчас → ближайшая цель → долгосрочная.
           На телефоне шаги идут столбиком, на десктопе — в ряд со стрелками */}
       <Reveal className="mb-10">

@@ -3,12 +3,15 @@ import Reveal from "./Reveal";
 import Section from "./Section";
 
 type ContactsProps = {
+  title: string;
+  heading: string;
+  text: string;
   contacts: Contact[];
 };
 
-export default function Contacts({ contacts }: ContactsProps) {
+export default function Contacts({ title, heading, text, contacts }: ContactsProps) {
   return (
-    <Section id="contacts" index="07" kicker="contacts" title="Контакты">
+    <Section id="contacts" index="07" kicker="contacts" title={title}>
       <Reveal>
         <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-8 sm:p-12 lg:p-16">
           <div
@@ -17,10 +20,10 @@ export default function Contacts({ contacts }: ContactsProps) {
           />
 
           <p className="text-gradient max-w-3xl font-display text-2xl leading-tight font-bold tracking-tight sm:text-4xl">
-            Давайте сделаем что-то полезное вместе
+            {heading}
           </p>
           <p className="mt-4 max-w-xl text-lg text-muted">
-            Открыт к стажировке и интересным задачам. Быстрее всего отвечаю в Telegram.
+            {text}
           </p>
 
           <ul className="relative mt-10 grid gap-4 md:grid-cols-3">

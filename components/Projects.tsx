@@ -4,12 +4,14 @@ import Section from "./Section";
 import Tags from "./Tags";
 
 type ProjectsProps = {
+  title: string;
+  codeLabel: string;
   projects: Project[];
 };
 
-export default function Projects({ projects }: ProjectsProps) {
+export default function Projects({ title, codeLabel, projects }: ProjectsProps) {
   return (
-    <Section id="projects" index="03" kicker="projects" title="Проекты">
+    <Section id="projects" index="03" kicker="projects" title={title}>
       {/* 1 колонка на телефоне, 2 — от 768px (md) */}
       <ul className="grid gap-6 md:grid-cols-2">
         {/* .map() превращает массив данных в JSX. key — уникальный id для React */}
@@ -51,7 +53,7 @@ export default function Projects({ projects }: ProjectsProps) {
                     rel="noopener noreferrer"
                     className="mt-6 inline-flex items-center gap-2 font-mono text-sm font-medium transition-colors hover:text-accent-2"
                   >
-                    Код на GitHub
+                    {codeLabel}
                     <span className="transition-transform group-hover:translate-x-1">→</span>
                   </a>
                 )}

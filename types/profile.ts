@@ -66,7 +66,46 @@ export type Fact = {
   value: string;
 };
 
+// Поддерживаемые языки сайта
+export type Lang = "en" | "ru";
+
+// Тексты интерфейса (кнопки, заголовки секций, подписи) — отдельно от "контента о себе"
+export type Ui = {
+  metaTitle: string;
+  metaDescription: string;
+  nav: {
+    about: string;
+    experience: string;
+    projects: string;
+    education: string;
+    learning: string;
+    contacts: string;
+    toTop: string; // aria-label логотипа
+  };
+  themeLabel: string; // aria-label кнопки темы
+  themeTitle: string; // подсказка при наведении
+  langLabel: string; // aria-label переключателя языка
+  heroProjects: string;
+  heroContact: string;
+  heroScrollLabel: string;
+  sections: {
+    about: string;
+    experience: string;
+    projects: string;
+    education: string;
+    learning: string;
+    hobbies: string;
+    contacts: string;
+  };
+  codeOnGithub: string;
+  contactsHeading: string;
+  contactsText: string;
+  footerMade: string; // "Сделано на Next.js"
+  footerCity: string; // "Астана"
+};
+
 export type Profile = {
+  ui: Ui;
   name: string;
   nickname: string;
   roles: string[]; // фразы для эффекта печатной машинки в Hero
